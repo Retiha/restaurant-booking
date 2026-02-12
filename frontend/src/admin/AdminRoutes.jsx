@@ -4,14 +4,14 @@ import AdminLogin from "./Login";
 import Dashboard from "./Dashboard";
 
 const AdminRoutes = () => {
-  const token = localStorage.getItem("adminToken");
+  const token = localStorage.getItem("adminToken"); // check if admin logged in
 
   return (
     <Routes>
-      <Route path="/admin/login" element={<AdminLogin />} />
+      <Route path="login" element={<AdminLogin />} />
       <Route
-        path="/admin/dashboard"
-        element={token ? <Dashboard /> : <Navigate to="/admin/login" />}
+        path="dashboard/*"
+        element={token ? <Dashboard /> : <Navigate to="login" />}
       />
     </Routes>
   );

@@ -1,5 +1,5 @@
 import express from "express";
-import send_reservation from "../controller/reservation.js";
+import send_reservation from "../controllers/reservation.js";
 
 const router = express.Router();
 

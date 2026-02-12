@@ -9,14 +9,21 @@ export const errorMiddleware = (err, req, res, next) => {
   err.message = err.message || "Internal Server Error";
   err.statusCode = err.statusCode || 500;
 
+  // Invalid MongoDB ID
   if (err.name === "CastError") {
     const message = `Resource not found. Invalid: ${err.path}`;
     err = new ErrorHandler(message, 400);
   }
 
-  if (err.name === 'ValidationError') {
-    const validationErrors = Object.values(error.errors).map(err => err.message);
-    return next(new ErrorHandler(validationErrors.join(', '), 400));
+  // Mongoose Validation Error
+  if (err.name === "ValidationError") {
+    const validationErrors = Object.values(err.errors).map(
+      (error) => error.message
+    );
+    return res.status(400).json({
+      success: false,
+      message: validationErrors.join(", "),
+    });
   }
 
   return res.status(err.statusCode).json({

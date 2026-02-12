@@ -1,30 +1,37 @@
+// backend/routes/adminRoutes.js
 import express from "express";
-import { adminLogin, getAllReservations } from "../controller/adminController.js";
+import {
+  adminLogin,
+  getAllReservations,
+  getDashboardStats,
+  cancelReservation,
+  confirmReservation,
+  getAllCustomers,
+} from "../controllers/adminController.js";
 import { isAdmin } from "../middlewares/auth.js";
-import { Admin } from "../models/admin.js";
 
 const router = express.Router();
 
-// Admin login
+// =============================
+// ADMIN LOGIN
+// =============================
 router.post("/login", adminLogin);
 
-// Protected route: get all reservations
+// =============================
+// CUSTOMERS
+// =============================
+router.get("/customers", isAdmin, getAllCustomers);
+
+// =============================
+// RESERVATIONS
+// =============================
 router.get("/reservations", isAdmin, getAllReservations);
+router.put("/reservations/cancel/:id", isAdmin, cancelReservation);
+router.put("/reservations/confirm/:id", isAdmin, confirmReservation);
 
-// Temporary: create admin (one-time use)
-router.post("/create", async (req, res) => {
-  try {
-    const { username, password } = req.body;
-    if (!username || !password) return res.status(400).json({ success: false, message: "Provide username & password" });
-    
-    const adminExists = await Admin.findOne({ username });
-    if (adminExists) return res.status(400).json({ success: false, message: "Admin already exists" });
-
-    const admin = await Admin.create({ username, password });
-    res.status(201).json({ success: true, admin });
-  } catch (error) {
-    res.status(500).json({ success: false, message: error.message });
-  }
-});
+// =============================
+// DASHBOARD STATS
+// =============================
+router.get("/dashboard", isAdmin, getDashboardStats);
 
 export default router;

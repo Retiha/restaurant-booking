@@ -1,0 +1,128 @@
+/* ===== LOGIN PAGE STYLING ===== */
+.admin-login {
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+  position: relative;
+  background: url('https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1950&q=80') 
+  no-repeat center center;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* Overlay */
+.admin-login::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  z-index: 0;
+}
+
+/* FLEX CONTAINER */
+.login-wrapper {
+  position: relative;
+  display: flex;
+  gap: 50px;
+  width: 90%;
+  max-width: 1100px;
+  z-index: 1;
+}
+
+/* ===== ABOUT SECTION (LEFT) ===== */
+.about-section {
+  flex: 1;
+  padding: 40px 35px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.about-section.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.about-section h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  color: #2a5298;
+}
+
+.about-section p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* ===== LOGIN CARD (RIGHT) ===== */
+.login-card {
+  flex: 1;
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.login-card .logo h1 {
+  color: #2a5298;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.login-card h2 {
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.login-card input:focus {
+  border-color: #2a5298;
+  box-shadow: 0 0 5px rgba(42, 82, 152, 0.5);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2a5298;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-card button:hover {
+  background: #1e3c72;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .login-wrapper {
+    flex-direction: column;
+  }
+
+  .about-section,
+  .login-card {
+    width: 100%;
+  }
+}
